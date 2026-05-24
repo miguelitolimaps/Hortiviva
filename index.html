@@ -1,0 +1,1273 @@
+!DOCTYPE html
+html lang=pt-BR
+head
+meta charset=UTF-8
+meta name=viewport content=width=device-width, initial-scale=1.0
+titleHortiviva Deliverytitle
+
+script src=httpscdn.jsdelivr.netnpmchart.jsscript
+
+style
+
+{
+margin0;
+padding0;
+box-sizingborder-box;
+font-familyArial;
+}
+
+body{
+background#f4f4f4;
+overflow-xhidden;
+}
+
+ HEADER 
+
+header{
+background#FF7A00;
+colorwhite;
+text-aligncenter;
+padding20px;
+}
+
+header h1{
+font-size38px;
+margin-bottom10px;
+}
+
+ MENU 
+
+nav{
+displayflex;
+justify-contentcenter;
+gap10px;
+flex-wrapwrap;
+backgroundwhite;
+padding10px;
+positionsticky;
+top0;
+z-index100;
+box-shadow0 2px 10px rgba(0,0,0,0.1);
+}
+
+nav button{
+background#FF7A00;
+colorwhite;
+bordernone;
+padding10px 15px;
+border-radius8px;
+cursorpointer;
+font-weightbold;
+}
+
+ PAGINAS 
+
+.page{
+displaynone;
+max-width1100px;
+marginauto;
+padding15px;
+}
+
+.page.active{
+displayblock;
+}
+
+ PRODUTOS 
+
+.product{
+backgroundwhite;
+padding15px;
+margin10px 0;
+border-radius12px;
+displayflex;
+justify-contentspace-between;
+align-itemscenter;
+box-shadow0 2px 6px rgba(0,0,0,0.1);
+}
+
+.add{
+background#FF7A00;
+colorwhite;
+bordernone;
+padding8px 12px;
+border-radius8px;
+cursorpointer;
+font-weightbold;
+}
+
+ CARRINHO 
+
+#cartBubble{
+positionfixed;
+top20px;
+right20px;
+width65px;
+height65px;
+bordernone;
+border-radius50%;
+background#FF7A00;
+colorwhite;
+font-size28px;
+cursorpointer;
+z-index3000;
+displayflex;
+justify-contentcenter;
+align-itemscenter;
+box-shadow0 4px 12px rgba(0,0,0,0.2);
+}
+
+#cartCount{
+positionabsolute;
+top-5px;
+right-5px;
+backgroundred;
+colorwhite;
+width25px;
+height25px;
+border-radius50%;
+font-size14px;
+displayflex;
+justify-contentcenter;
+align-itemscenter;
+font-weightbold;
+}
+
+.cart{
+positionfixed;
+top0;
+right0;
+width340px;
+height100%;
+backgroundwhite;
+padding15px;
+overflow-yauto;
+box-shadow-2px 0 10px rgba(0,0,0,0.2);
+z-index2000;
+transition0.4s;
+}
+
+.cart.hidden{
+right-360px;
+}
+
+ TEAM 
+
+.team-card{
+backgroundwhite;
+padding15px;
+margin10px 0;
+border-radius12px;
+box-shadow0 2px 6px rgba(0,0,0,0.1);
+}
+
+ INPUTS 
+
+input,textarea,select{
+width100%;
+padding10px;
+margin8px 0;
+border-radius8px;
+border1px solid #ccc;
+}
+
+ WHATS 
+
+.whatsapp{
+positionfixed;
+left20px;
+bottom20px;
+background#25D366;
+colorwhite;
+padding15px;
+border-radius50px;
+text-decorationnone;
+font-weightbold;
+z-index999;
+}
+
+ ADMIN 
+
+#adminBtn{
+positionfixed;
+right20px;
+bottom20px;
+width60px;
+height60px;
+bordernone;
+border-radius50%;
+background#222;
+colorwhite;
+font-size24px;
+cursorpointer;
+z-index999;
+}
+
+ MODAL 
+
+#paymentModal{
+displaynone;
+positionfixed;
+top0;
+left0;
+width100%;
+height100%;
+backgroundrgba(0,0,0,0.92);
+justify-contentcenter;
+align-itemscenter;
+z-index9999;
+}
+
+.modalBox{
+backgroundwhite;
+padding25px;
+border-radius15px;
+width90%;
+max-width420px;
+text-aligncenter;
+}
+
+ PIX 
+
+#pixTela{
+displaynone;
+positionfixed;
+top0;
+left0;
+width100%;
+height100%;
+backgroundrgba(0,0,0,0.96);
+justify-contentcenter;
+align-itemscenter;
+z-index999999;
+}
+
+ ADMIN 
+
+#adminPanel{
+displaynone;
+positionfixed;
+top0;
+left0;
+width100%;
+height100%;
+background#f4f4f4;
+overflowauto;
+z-index99999;
+padding20px;
+}
+
+style
+head
+
+body
+
+header
+
+h1Hortiviva Deliveryh1
+
+pFrutas, verduras e legumes frescos 🍎p
+
+header
+
+!-- BALÃO --
+
+button id=cartBubble onclick=toggleCart()
+🛒
+span id=cartCount0span
+button
+
+!-- CARRINHO --
+
+div class=cart hidden id=cartBox
+
+h2🛒 Carrinhoh2
+
+div id=cartItemsdiv
+
+p
+bTotal R$ span id=total0.00spanb
+p
+
+button class=add onclick=checkout()
+Finalizar Pedido
+button
+
+div
+
+!-- MENU --
+
+nav
+
+button onclick=show('frutas')Frutasbutton
+button onclick=show('verduras')Verdurasbutton
+button onclick=show('legumes')Legumesbutton
+button onclick=show('equipe')Equipebutton
+button onclick=show('depo')Depoimentosbutton
+button onclick=show('suporte')Suportebutton
+
+nav
+
+!-- FRUTAS --
+
+div id=frutas class=page active
+
+h2🍎 Frutash2
+
+div class=product🍎 Maçã 1kg - R$ 10,90 button class=add onclick=add('Maçã',10.9)+buttondiv
+
+div class=product🍌 Banana 1kg - R$ 6,90 button class=add onclick=add('Banana',6.9)+buttondiv
+
+div class=product🍊 Laranja 1kg - R$ 5,90 button class=add onclick=add('Laranja',5.9)+buttondiv
+
+div class=product🍇 Uva 1kg - R$ 14,90 button class=add onclick=add('Uva',14.9)+buttondiv
+
+div class=product🍉 Melancia - R$ 14,90 button class=add onclick=add('Melancia',14.9)+buttondiv
+
+div class=product🍓 Morango - R$ 11,90 button class=add onclick=add('Morango',11.9)+buttondiv
+
+div class=product🍍 Abacaxi - R$ 9,90 button class=add onclick=add('Abacaxi',9.9)+buttondiv
+
+div class=product🥭 Manga 1kg - R$ 8,90 button class=add onclick=add('Manga',8.9)+buttondiv
+
+div
+
+!-- VERDURAS --
+
+div id=verduras class=page
+
+h2🥬 Verdurash2
+
+div class=product🥬 Alface - R$ 3,90 button class=add onclick=add('Alface',3.9)+buttondiv
+
+div class=product🥦 Brócolis - R$ 7,90 button class=add onclick=add('Brócolis',7.9)+buttondiv
+
+div class=product🌿 Rúcula - R$ 5,90 button class=add onclick=add('Rúcula',5.9)+buttondiv
+
+div class=product🥬 Couve - R$ 4,90 button class=add onclick=add('Couve',4.9)+buttondiv
+
+div class=product🌱 Espinafre - R$ 5,90 button class=add onclick=add('Espinafre',5.9)+buttondiv
+
+div
+
+!-- LEGUMES --
+
+div id=legumes class=page
+
+h2🥕 Legumesh2
+
+div class=product🥕 Cenoura 1kg - R$ 6,90 button class=add onclick=add('Cenoura',6.9)+buttondiv
+
+div class=product🥔 Batata 1kg - R$ 7,90 button class=add onclick=add('Batata',7.9)+buttondiv
+
+div class=product🧅 Cebola 1kg - R$ 5,90 button class=add onclick=add('Cebola',5.9)+buttondiv
+
+div class=product🍆 Berinjela - R$ 7,90 button class=add onclick=add('Berinjela',7.9)+buttondiv
+
+div class=product🥒 Pepino - R$ 5,90 button class=add onclick=add('Pepino',5.9)+buttondiv
+
+div
+
+!-- EQUIPE --
+
+div id=equipe class=page
+
+h2👥 Equipeh2
+
+div class=team-cardMiguel — Fundadordiv
+div class=team-cardDavid — Fundadordiv
+div class=team-cardLeo — Fundadordiv
+div class=team-cardGabriel — Trabalhadordiv
+
+div
+
+!-- DEPOIMENTOS --
+
+div id=depo class=page
+
+h2💬 Depoimentosh2
+
+div id=reviewsdiv
+
+input id=nome placeholder=Seu nome
+
+input id=coment placeholder=Comentário
+
+select id=stars
+
+option value=⭐1 estrelaoption
+option value=⭐⭐2 estrelasoption
+option value=⭐⭐⭐3 estrelasoption
+option value=⭐⭐⭐⭐4 estrelasoption
+option value=⭐⭐⭐⭐⭐5 estrelasoption
+
+select
+
+button class=add onclick=addReview()
+Enviar
+button
+
+div
+
+!-- SUPORTE --
+
+div id=suporte class=page
+
+h2🆘 Suporteh2
+
+pbWhatsAppb (11) 91489-1605p
+
+input id=email placeholder=Seu email
+
+textarea id=msg placeholder=Mensagemtextarea
+
+button class=add onclick=sendSupport()
+Enviar
+button
+
+div id=supportListdiv
+
+div
+
+!-- WHATS --
+
+a class=whatsapp
+href=httpswa.me5511914891605
+target=_blank
+💬 WhatsApp
+a
+
+!-- ADMIN --
+
+button id=adminBtn onclick=toggleAdmin()
+⚙️
+button
+
+!-- MODAL --
+
+div id=paymentModal
+
+div class=modalBox
+
+h2💳 Finalizar Pedidoh2
+
+input id=clienteNome placeholder=Seu nome
+
+input id=clienteNumero placeholder=Seu número
+
+input id=clienteEndereco
+placeholder=Seu endereço completo
+
+pTotalp
+
+h1
+R$ span id=modalTotal0.00span
+h1
+
+button class=add
+onclick=pagarPix()
+style=width100%;margin-bottom10px;
+PIX
+button
+
+button class=add
+onclick=abrirCartao()
+style=
+width100%;
+margin-bottom10px;
+background#222;
+
+Cartão
+button
+
+button class=add
+onclick=pagarDinheiro()
+style=
+width100%;
+margin-bottom10px;
+backgroundgreen;
+
+Dinheiro
+button
+
+!-- CARTAO --
+
+div id=cartaoArea
+style=
+displaynone;
+margin-top10px;
+
+
+select id=tipoCartao
+
+option value=Crédito
+Crédito
+option
+
+option value=Débito
+Débito
+option
+
+select
+
+button class=add
+onclick=confirmarCartao()
+style=
+width100%;
+margin-top10px;
+
+Confirmar Cartão
+button
+
+div
+
+button onclick=cancelarPedido()
+style=
+width100%;
+margin-top10px;
+padding10px;
+bordernone;
+border-radius8px;
+backgroundred;
+colorwhite;
+font-weightbold;
+cursorpointer;
+
+Cancelar Pedido
+button
+
+div
+
+div
+
+!-- PIX --
+
+div id=pixTela
+
+div style=
+backgroundwhite;
+padding25px;
+border-radius15px;
+width90%;
+max-width420px;
+text-aligncenter;
+
+
+h2💳 PAGAMENTO PIXh2
+
+pFaça o pagamento abaixop
+
+h1
+R$ span id=pixValor0.00span
+h1
+
+textarea id=pixCode
+style=
+width100%;
+height130px;
+margin-top10px;
+textarea
+
+button class=add
+onclick=copiarPix()
+style=
+width100%;
+margin-top10px;
+
+Copiar PIX
+button
+
+p style=
+margin-top15px;
+font-weightbold;
+colorred;
+
+Aguarde o administrador confirmar o pagamento.
+p
+
+button onclick=cancelarPedido()
+style=
+width100%;
+margin-top10px;
+padding10px;
+bordernone;
+border-radius8px;
+backgroundred;
+colorwhite;
+font-weightbold;
+cursorpointer;
+
+Cancelar Pedido
+button
+
+div
+
+div
+
+!-- ADMIN PANEL --
+
+div id=adminPanel
+
+h1⚙️ Painel Administrativoh1
+
+button onclick=fecharAdmin()
+style=
+backgroundred;
+colorwhite;
+bordernone;
+padding10px 15px;
+border-radius8px;
+cursorpointer;
+margin-bottom20px;
+
+Fechar
+button
+
+div class=product style=displayblock;
+
+h2📈 Lucroh2
+
+h1
+R$ span id=faturamento0.00span
+h1
+
+canvas id=graficoLucrocanvas
+
+div
+
+div class=product style=displayblock;
+
+h2📦 Pedidosh2
+
+div id=adminOrdersdiv
+
+div
+
+div
+
+script
+
+let cart = [];
+let orders = [];
+let chart;
+
+ ADD 
+
+function add(name,price){
+
+let item = cart.find(p=p.name===name);
+
+if(item){
+
+item.qtd++;
+
+}else{
+
+cart.push({
+name,
+price,
+qtd1
+});
+
+}
+
+render();
+
+}
+
+ RENDER 
+
+function render(){
+
+let totalPedido = 0;
+
+cartItems.innerHTML = ;
+
+cart.forEach((item,i)={
+
+let subtotal = item.price  item.qtd;
+
+totalPedido += subtotal;
+
+cartItems.innerHTML += `
+
+div style=margin-bottom15px;
+
+b${item.name}bbr
+
+Qtd ${item.qtd}br
+
+Preço R$ ${subtotal.toFixed(2)}brbr
+
+button onclick=mais(${i})➕button
+
+button onclick=menos(${i})➖button
+
+button onclick=removeItem(${i})❌button
+
+div
+
+`;
+
+});
+
+document.getElementById(total).innerText =
+totalPedido.toFixed(2);
+
+cartCount.innerText =
+cart.reduce((acc,item)=acc+item.qtd,0);
+
+}
+
+ MAIS 
+
+function mais(i){
+
+cart[i].qtd++;
+
+render();
+
+}
+
+ MENOS 
+
+function menos(i){
+
+if(cart[i].qtd  1){
+
+cart[i].qtd--;
+
+}else{
+
+cart.splice(i,1);
+
+}
+
+render();
+
+}
+
+ REMOVE 
+
+function removeItem(i){
+
+cart.splice(i,1);
+
+render();
+
+}
+
+ PÁGINAS 
+
+function show(id){
+
+document.querySelectorAll(.page)
+.forEach(p=p.classList.remove(active));
+
+document.getElementById(id)
+.classList.add(active);
+
+}
+
+ CARRINHO 
+
+function toggleCart(){
+
+cartBox.classList.toggle(hidden);
+
+}
+
+ CHECKOUT 
+
+function checkout(){
+
+if(cart.length===0){
+
+alert(Carrinho vazio);
+
+return;
+
+}
+
+let totalPedido = cart.reduce((acc,item)={
+return acc + (item.price  item.qtd);
+},0);
+
+modalTotal.innerText =
+totalPedido.toFixed(2);
+
+paymentModal.style.display = flex;
+
+}
+
+ PIX 
+
+function pagarPix(){
+
+let nome = clienteNome.value;
+let numero = clienteNumero.value;
+let endereco = clienteEndereco.value;
+
+if(!nome  !numero  !endereco){
+
+alert(Preencha todos os campos);
+
+return;
+
+}
+
+let totalPedido = cart.reduce((acc,item)={
+return acc + (item.price  item.qtd);
+},0);
+
+let valor = totalPedido.toFixed(2);
+
+pixValor.innerText = valor;
+
+ PIX DINÂMICO 
+
+const chavePix = 56717090839;
+const nomePix = MIGUEL DE L P DOS SANTO;
+const cidade = SAO PAULO;
+
+function emv(id,valor){
+
+return id +
+valor.length.toString().padStart(2,'0') +
+valor;
+
+}
+
+let payload = '';
+
+payload += emv('00','01');
+payload += emv('01','12');
+
+let gui = emv('00','BR.GOV.BCB.PIX');
+let chave = emv('01',chavePix);
+
+payload += emv('26', gui + chave);
+
+payload += emv('52','0000');
+payload += emv('53','986');
+payload += emv('54',valor);
+payload += emv('58','BR');
+payload += emv('59',nomePix);
+payload += emv('60',cidade);
+payload += emv('62', emv('05',''));
+
+payload += '6304';
+
+ CRC 
+
+function crc16(str){
+
+let crc = 0xFFFF;
+
+for(let c=0;cstr.length;c++){
+
+crc ^= str.charCodeAt(c)  8;
+
+for(let i=0;i8;i++){
+
+if(crc & 0x8000){
+
+crc = (crc  1) ^ 0x1021;
+
+}else{
+
+crc = crc  1;
+
+}
+
+crc &= 0xFFFF;
+
+}
+
+}
+
+return crc.toString(16)
+.toUpperCase()
+.padStart(4,'0');
+
+}
+
+payload += crc16(payload);
+
+pixCode.value = payload;
+
+pixTela.style.display = flex;
+
+document.body.style.overflow = hidden;
+
+orders.push({
+
+clientenome,
+numeronumero,
+enderecoendereco,
+valorvalor,
+pagamentoPIX,
+statusAguardando pagamento
+
+});
+
+}
+
+ CARTAO 
+
+function abrirCartao(){
+
+cartaoArea.style.display = block;
+
+}
+
+function confirmarCartao(){
+
+let nome = clienteNome.value;
+let numero = clienteNumero.value;
+let endereco = clienteEndereco.value;
+
+if(!nome  !numero  !endereco){
+
+alert(Preencha todos os campos);
+
+return;
+
+}
+
+let totalPedido = cart.reduce((acc,item)={
+return acc + (item.price  item.qtd);
+},0);
+
+let tipo = tipoCartao.value;
+
+orders.push({
+
+clientenome,
+numeronumero,
+enderecoendereco,
+valortotalPedido.toFixed(2),
+pagamentoCartão  + tipo,
+statusPagar na entrega
+
+});
+
+alert(Obrigado por comprar conosco ❤️nVenha sempre!);
+
+paymentModal.style.display = none;
+
+cart = [];
+
+render();
+
+}
+
+ DINHEIRO 
+
+function pagarDinheiro(){
+
+let nome = clienteNome.value;
+let numero = clienteNumero.value;
+let endereco = clienteEndereco.value;
+
+if(!nome  !numero  !endereco){
+
+alert(Preencha todos os campos);
+
+return;
+
+}
+
+let totalPedido = cart.reduce((acc,item)={
+return acc + (item.price  item.qtd);
+},0);
+
+orders.push({
+
+clientenome,
+numeronumero,
+enderecoendereco,
+valortotalPedido.toFixed(2),
+pagamentoDinheiro,
+statusPagar na entrega
+
+});
+
+alert(Obrigado por comprar conosco ❤️nVenha sempre!);
+
+paymentModal.style.display = none;
+
+cart = [];
+
+render();
+
+}
+
+ COPIAR PIX 
+
+function copiarPix(){
+
+pixCode.select();
+
+document.execCommand(copy);
+
+alert(PIX copiado!);
+
+}
+
+ CANCELAR 
+
+function cancelarPedido(){
+
+pixTela.style.display = none;
+
+paymentModal.style.display = none;
+
+document.body.style.overflow = auto;
+
+}
+
+ ADMIN 
+
+function toggleAdmin(){
+
+let senha = prompt(Senha admin);
+
+if(senha !== 0303){
+
+alert(Senha incorreta);
+
+return;
+
+}
+
+adminPanel.style.display = block;
+
+let totalLucro = 0;
+
+let valores = [];
+
+let html = ;
+
+orders.forEach((pedido,i)={
+
+totalLucro += Number(pedido.valor);
+
+valores.push(Number(pedido.valor));
+
+html += `
+
+div style=
+border1px solid #ddd;
+padding15px;
+margin10px 0;
+border-radius10px;
+backgroundwhite;
+
+
+pbClienteb ${pedido.cliente}p
+
+pbNúmerob ${pedido.numero}p
+
+pbEndereçob ${pedido.endereco}p
+
+pbValorb R$ ${pedido.valor}p
+
+pbPagamentob ${pedido.pagamento}p
+
+pbStatusb ${pedido.status}p
+
+button onclick=confirmarPagamento(${i})
+style=
+backgroundgreen;
+colorwhite;
+bordernone;
+padding8px 12px;
+border-radius8px;
+cursorpointer;
+margin-top10px;
+
+Confirmar pagamento
+button
+
+button onclick=removerPedido(${i})
+style=
+backgroundred;
+colorwhite;
+bordernone;
+padding8px 12px;
+border-radius8px;
+cursorpointer;
+margin-top10px;
+margin-left5px;
+
+Entregue
+button
+
+div
+
+`;
+
+});
+
+adminOrders.innerHTML = html  Sem pedidos;
+
+faturamento.innerText =
+totalLucro.toFixed(2);
+
+let ctx = graficoLucro.getContext(2d);
+
+if(chart){
+
+chart.destroy();
+
+}
+
+chart = new Chart(ctx,{
+
+typebar,
+
+data{
+
+labelsvalores.map((_,i)=
+Pedido  + (i+1)
+),
+
+datasets[{
+
+labelLucro,
+
+datavalores
+
+}]
+
+}
+
+});
+
+}
+
+ FECHAR ADMIN 
+
+function fecharAdmin(){
+
+adminPanel.style.display = none;
+
+}
+
+ CONFIRMAR 
+
+function confirmarPagamento(i){
+
+orders[i].status = Pagamento confirmado;
+
+pixTela.style.display = none;
+
+paymentModal.style.display = none;
+
+document.body.style.overflow = auto;
+
+cart = [];
+
+render();
+
+alert(Obrigado por comprar conosco ❤️nVenha sempre!);
+
+toggleAdmin();
+
+}
+
+ REMOVER 
+
+function removerPedido(i){
+
+orders.splice(i,1);
+
+toggleAdmin();
+
+}
+
+ DEPOIMENTOS 
+
+function addReview(){
+
+if(!nome.value  !coment.value) return;
+
+reviews.innerHTML = `
+
+div class=product
+style=
+displayblock;
+line-height1.7;
+
+
+b${nome.value}bbr
+
+span style=
+color#FFB400;
+font-size20px;
+
+${stars.value}
+span
+
+br
+
+${coment.value}
+
+div
+
+`
++ reviews.innerHTML;
+
+nome.value = ;
+coment.value = ;
+
+}
+
+ SUPORTE 
+
+function sendSupport(){
+
+if(!email.value  !msg.value) return;
+
+supportList.innerHTML =
+`div class=product${email.value} ${msg.value}div`
++ supportList.innerHTML;
+
+email.value = ;
+msg.value = ;
+
+}
+
+ BLOQUEAR ESC 
+
+document.addEventListener(keydown,function(e){
+
+if(pixTela.style.display === flex){
+
+if(e.key === Escape){
+
+e.preventDefault();
+
+}
+
+}
+
+});
+
+ BLOQUEAR FECHAR ABA 
+
+window.onbeforeunload = function(){
+
+if(pixTela.style.display === flex){
+
+return Aguarde a confirmação do pagamento.;
+
+}
+
+};
+
+script
+
+body
+html
